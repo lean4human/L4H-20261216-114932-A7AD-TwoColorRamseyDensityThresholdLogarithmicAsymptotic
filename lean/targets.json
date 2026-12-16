@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a3937e3c5ea91a35a50824e8eb36aee62a95344dc306d7eff656546bca7930e7",
-      "source": {
-        "revision": "f2747b6c441d9b0ca9915f3b2cc6e569438ca80c",
-        "path": "README.md",
-        "sha256": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Problems and Results on Graphs and Hypergraphs: Similarities and Differences, printed page 21, the threshold definition before equation (29) and the asymptotic existence question in equation (30), specialized to two colors as in UC San Diego Ramsey Theory problem 39 and Erdős Problems 563.",
-        "prior_credit": "Paul Erdős poses the asymptotic existence question. The Formal Conjectures Authors give its Lean statement. The diagonal Ramsey growth bounds cited as background concern the zero-density endpoint."
-      },
       "reading": {
         "en": {
           "statement": "Let $F^{(2)}(n,\\alpha)$ be the least nonnegative integer $m$ for which there is a red–blue coloring of the edges of $K_n$ such that, for every vertex set $X$ with $|X|\\ge m$, each color occurs on strictly more than $\\alpha\\binom{|X|}{2}$ edges with both endpoints in $X$.\n\nFor every fixed real $\\alpha$ with $0\\le\\alpha<\\tfrac12$, does there exist a real constant $c_\\alpha>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{F^{(2)}(n,\\alpha)}{\\log n}=c_\\alpha\\,?\n$$",
@@ -35,7 +23,43 @@
           "title": "双色拉姆齐密度阈值是否有对数渐近式？（埃尔德什问题 563）",
           "value": "证明或否证该命题，可以判定对每个固定的允许密度，严格双色密度最小阈值与自然对数之比是否趋于正的极限。零密度特例是对角拉姆齐数增长极限问题的反演形式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At density zero, every eligible set needs an edge of each color. At one half the strict conditions are contradictory, forcing threshold n+1. The initial terms n=0 and n=1 have no effect on the limit.",
+        "correspondence": {
+          "conclusion": "For each admissible density, a single positive real coefficient is chosen before the limit in n. Tendsto along natural atTop to its real neighborhood filter expresses convergence of the threshold divided by the natural logarithm.",
+          "correspondence": "Both languages use a single coloring for all eligible vertex sets, the same strict count for each color and the same quantifier order for the density, coefficient and limit.",
+          "definitions": "A simple graph on Fin n records red edges and its complement records blue edges. For B unordered pairs and e red edges, the conditions are αB < e and e < (1−α)B. The nonempty candidate set of natural thresholds has a least element.",
+          "hypotheses": "Each unordered pair receives exactly one color. The size indices are natural numbers and α is a real density satisfying 0 ≤ α < 1/2.",
+          "reviewer": "site-review-xvAJ-Mw24pefKsTv056_csl0vyLeUsr77Y9I--Tk1g0",
+          "scope": "The proposition decides the two-color existence assertion in equation (30). The UC San Diego archive also asks for the value of the coefficient as a further question. The cited logarithmic and diagonal Ramsey bounds provide background.",
+          "source_statement": "Erdős’s 1990 chapter, printed page 21, defines the least threshold and asks in equation (30) for a leading coefficient in a logarithmic asymptotic. UC San Diego Ramsey Theory problem 39 states the corresponding two-color assertion."
+        },
+        "dependencies": "The self-contained target uses Mathlib’s finite simple graphs, natural-number infimum, real logarithm and filters. It adapts the fixed Formal Conjectures Erdős 563 statement.",
+        "domains": "n and m are natural numbers, X ranges over the finite vertex subsets of Fin n, and the density and limiting coefficient are real numbers.",
+        "evidence": {
+          "audit_sha256": "b50c695391dd0bd03281fb5cc3db7ef6195865e2fe60971bf2afddc73032ed95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b4eebdb34a0cfb72d66151d2e257cbd7c19344b663cb4ad882a1b91d9dde840"
+        },
+        "nonvacuity": "The threshold n+1 is feasible because no set reaches it. The natural infimum is thus a genuine minimum. The density interval includes zero and a positive limiting ratio imposes substantive convergence.",
+        "preparer": "site-publication-f2747b6c441d9b0ca9915f3b2cc6e569438ca80c",
+        "reviewer": "site-review-xvAJ-Mw24pefKsTv056_csl0vyLeUsr77Y9I--Tk1g0",
+        "source_sha256": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6",
+        "target_digest": "a3937e3c5ea91a35a50824e8eb36aee62a95344dc306d7eff656546bca7930e7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and Results on Graphs and Hypergraphs: Similarities and Differences, printed page 21, the threshold definition before equation (29) and the asymptotic existence question in equation (30), specialized to two colors as in UC San Diego Ramsey Theory problem 39 and Erdős Problems 563.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős poses the asymptotic existence question. The Formal Conjectures Authors give its Lean statement. The diagonal Ramsey growth bounds cited as background concern the zero-density endpoint.",
+        "revision": "f2747b6c441d9b0ca9915f3b2cc6e569438ca80c",
+        "sha256": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6"
+      },
+      "state": "ready",
+      "target_digest": "a3937e3c5ea91a35a50824e8eb36aee62a95344dc306d7eff656546bca7930e7"
     }
   }
 }
