@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F^{(2)}(n,\\alpha)$ be the least nonnegative integer $m$ for which there is a red–blue coloring of the edges of $K_n$ such that, for every vertex set $X$ with $|X|\\ge m$, each color occurs on strictly more than $\\alpha\\binom{|X|}{2}$ edges with both endpoints in $X$.",
+      "id": "en-threshold",
+      "lean_fragment": "def erdos563HasBalancedSubsets (n m : ℕ) (α : ℝ) (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ X : Finset (Fin n), m ≤ X.card →\n    α * (X.card.choose 2 : ℝ) < ((G.induce (X : Set (Fin n))).edgeFinset.card : ℝ) ∧\n    ((G.induce (X : Set (Fin n))).edgeFinset.card : ℝ) < (1 - α) * (X.card.choose 2 : ℝ)\n\n/-- The least natural threshold permitting such a two-coloring. -/\nnoncomputable def erdos563Threshold (n : ℕ) (α : ℝ) : ℕ :=\n  sInf {m | ∃ G : SimpleGraph (Fin n), erdos563HasBalancedSubsets n m α G}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed real $\\alpha$ with $0\\le\\alpha<\\tfrac12$, does there exist a real constant $c_\\alpha>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{F^{(2)}(n,\\alpha)}{\\log n}=c_\\alpha\\,?\n$$",
+      "id": "en-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (α : ℝ), 0 ≤ α → α < 1 / 2 →\n    ∃ c : ℝ, 0 < c ∧\n      Tendsto (fun n : ℕ => (erdos563Threshold n α : ℝ) / Real.log n) atTop (nhds c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $F^{(2)}(n,\\alpha)$ 为满足下列条件的最小非负整数 $m$：存在完全图 $K_n$ 的一种红蓝边染色，使得对每个顶点集 $X$，只要 $|X|\\ge m$，每种颜色在该集合内的边数都严格超过 $\\alpha\\binom{|X|}{2}$。这里的集合内边指两端都在 $X$ 内的边。",
+      "id": "zh-threshold",
+      "lean_fragment": "def erdos563HasBalancedSubsets (n m : ℕ) (α : ℝ) (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ X : Finset (Fin n), m ≤ X.card →\n    α * (X.card.choose 2 : ℝ) < ((G.induce (X : Set (Fin n))).edgeFinset.card : ℝ) ∧\n    ((G.induce (X : Set (Fin n))).edgeFinset.card : ℝ) < (1 - α) * (X.card.choose 2 : ℝ)\n\n/-- The least natural threshold permitting such a two-coloring. -/\nnoncomputable def erdos563Threshold (n : ℕ) (α : ℝ) : ℕ :=\n  sInf {m | ∃ G : SimpleGraph (Fin n), erdos563HasBalancedSubsets n m α G}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个固定的实数 $\\alpha$，其中 $0\\le\\alpha<\\tfrac12$，是否存在实常数 $c_\\alpha>0$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{F^{(2)}(n,\\alpha)}{\\log n}=c_\\alpha\\,?\n$$",
+      "id": "zh-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (α : ℝ), 0 ≤ α → α < 1 / 2 →\n    ∃ c : ℝ, 0 < c ∧\n      Tendsto (fun n : ℕ => (erdos563Threshold n α : ℝ) / Real.log n) atTop (nhds c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2747b6c441d9b0ca9915f3b2cc6e569438ca80c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the two-color existence question as a positive limit for the least strict density threshold. A proof establishes the limit at every admissible density. A disproof refutes that universal existence claim.",
+      "credit": "Paul Erdős posed the asymptotic question in equation (30) of his 1990 chapter. The UC San Diego archive records the two-color question and asks for the coefficient’s value. The Formal Conjectures Authors supplied the Lean statement that this target adapts.",
+      "motivation": "Known upper and lower bounds give logarithmic order. A limiting ratio gives a single leading coefficient for each fixed density. At density zero, this is the inverse form of the diagonal Ramsey growth-limit problem.",
+      "statement": "Let $F^{(2)}(n,\\alpha)$ be the least nonnegative integer $m$ for which there is a red–blue coloring of the edges of $K_n$ such that, for every vertex set $X$ with $|X|\\ge m$, each color occurs on strictly more than $\\alpha\\binom{|X|}{2}$ edges with both endpoints in $X$.\n\nFor every fixed real $\\alpha$ with $0\\le\\alpha<\\tfrac12$, does there exist a real constant $c_\\alpha>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{F^{(2)}(n,\\alpha)}{\\log n}=c_\\alpha\\,?\n$$",
+      "title": "Does the two-color Ramsey density threshold have a logarithmic asymptotic? (Erdős Problem 563)"
+    },
+    "zh": {
+      "contribution": "冻结命题把双色存在性子问写成严格密度最小阈值的正对数极限。证明即可确立每个允许密度下的极限，否证即可推翻这一全称存在性命题。",
+      "credit": "保罗·埃尔德什在 1990 年章节的式（30）提出渐近问题。加州大学圣迭戈分校档案记录了双色问题，还要求求出系数。冻结目标改编自 Formal Conjectures 作者给出的 Lean 陈述。",
+      "motivation": "已知上下界表明阈值与对数同阶。若比值有极限，每个固定密度就有一个确定的首项系数。密度为零时，问题等价于对角拉姆齐数增长极限的存在性。",
+      "statement": "记 $F^{(2)}(n,\\alpha)$ 为满足下列条件的最小非负整数 $m$：存在完全图 $K_n$ 的一种红蓝边染色，使得对每个顶点集 $X$，只要 $|X|\\ge m$，每种颜色在该集合内的边数都严格超过 $\\alpha\\binom{|X|}{2}$。这里的集合内边指两端都在 $X$ 内的边。\n\n对每个固定的实数 $\\alpha$，其中 $0\\le\\alpha<\\tfrac12$，是否存在实常数 $c_\\alpha>0$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{F^{(2)}(n,\\alpha)}{\\log n}=c_\\alpha\\,?\n$$",
+      "title": "双色拉姆齐密度阈值是否有对数渐近式？（埃尔德什问题 563）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-114932-A7AD-TwoColorRamseyDensityThresholdLogarithmicAsymptotic",
+  "review_scope": {
+    "boundary_cases": "At density zero, every eligible set needs an edge of each color. At one half the strict conditions are contradictory, forcing threshold n+1. The initial terms n=0 and n=1 have no effect on the limit.",
+    "correspondence": {
+      "conclusion": "For each admissible density, a single positive real coefficient is chosen before the limit in n. Tendsto along natural atTop to its real neighborhood filter expresses convergence of the threshold divided by the natural logarithm.",
+      "correspondence": "Both languages use a single coloring for all eligible vertex sets, the same strict count for each color and the same quantifier order for the density, coefficient and limit.",
+      "definitions": "A simple graph on Fin n records red edges and its complement records blue edges. For B unordered pairs and e red edges, the conditions are αB < e and e < (1−α)B. The nonempty candidate set of natural thresholds has a least element.",
+      "hypotheses": "Each unordered pair receives exactly one color. The size indices are natural numbers and α is a real density satisfying 0 ≤ α < 1/2.",
+      "reviewer": "site-review-xvAJ-Mw24pefKsTv056_csl0vyLeUsr77Y9I--Tk1g0",
+      "scope": "The proposition decides the two-color existence assertion in equation (30). The UC San Diego archive also asks for the value of the coefficient as a further question. The cited logarithmic and diagonal Ramsey bounds provide background.",
+      "source_statement": "Erdős’s 1990 chapter, printed page 21, defines the least threshold and asks in equation (30) for a leading coefficient in a logarithmic asymptotic. UC San Diego Ramsey Theory problem 39 states the corresponding two-color assertion."
+    },
+    "dependencies": "The self-contained target uses Mathlib’s finite simple graphs, natural-number infimum, real logarithm and filters. It adapts the fixed Formal Conjectures Erdős 563 statement.",
+    "domains": "n and m are natural numbers, X ranges over the finite vertex subsets of Fin n, and the density and limiting coefficient are real numbers.",
+    "nonvacuity": "The threshold n+1 is feasible because no set reaches it. The natural infimum is thus a genuine minimum. The density interval includes zero and a positive limiting ratio imposes substantive convergence.",
+    "preparer": "site-publication-f2747b6c441d9b0ca9915f3b2cc6e569438ca80c",
+    "reviewer": "site-review-xvAJ-Mw24pefKsTv056_csl0vyLeUsr77Y9I--Tk1g0",
+    "source_sha256": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6",
+    "target_digest": "a3937e3c5ea91a35a50824e8eb36aee62a95344dc306d7eff656546bca7930e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problems and Results on Graphs and Hypergraphs: Similarities and Differences, printed page 21, the threshold definition before equation (29) and the asymptotic existence question in equation (30), specialized to two colors as in UC San Diego Ramsey Theory problem 39 and Erdős Problems 563.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős poses the asymptotic existence question. The Formal Conjectures Authors give its Lean statement. The diagonal Ramsey growth bounds cited as background concern the zero-density endpoint.",
+    "revision": "f2747b6c441d9b0ca9915f3b2cc6e569438ca80c",
+    "sha256": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6"
+  },
+  "source_digest": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6",
+  "sources": {
+    "README.md": {
+      "sha256": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nAdapted from Formal Conjectures, Erdős Problem 563, at\n9bc65daced6ad17f08f3fada894af359ce75c38b.\nCopyright 2026 The Formal Conjectures Authors.\nLicensed under the Apache License, Version 2.0.\nhttps://www.apache.org/licenses/LICENSE-2.0\n-/\n\nopen Filter\n\nopen scoped Classical in\n/-- Every vertex set of size at least `m` has strictly more than an `α` fraction\nof its pairs in each color. The graph records the red edges. -/\ndef erdos563HasBalancedSubsets (n m : ℕ) (α : ℝ) (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ X : Finset (Fin n), m ≤ X.card →\n    α * (X.card.choose 2 : ℝ) < ((G.induce (X : Set (Fin n))).edgeFinset.card : ℝ) ∧\n    ((G.induce (X : Set (Fin n))).edgeFinset.card : ℝ) < (1 - α) * (X.card.choose 2 : ℝ)\n\n/-- The least natural threshold permitting such a two-coloring. -/\nnoncomputable def erdos563Threshold (n : ℕ) (α : ℝ) : ℕ :=\n  sInf {m | ∃ G : SimpleGraph (Fin n), erdos563HasBalancedSubsets n m α G}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (α : ℝ), 0 ≤ α → α < 1 / 2 →\n    ∃ c : ℝ, 0 < c ∧\n      Tendsto (fun n : ℕ => (erdos563Threshold n α : ℝ) / Real.log n) atTop (nhds c)\n",
+    "state": "preparing",
+    "target_digest": "a3937e3c5ea91a35a50824e8eb36aee62a95344dc306d7eff656546bca7930e7"
+  },
+  "target_id": "proposition"
+}

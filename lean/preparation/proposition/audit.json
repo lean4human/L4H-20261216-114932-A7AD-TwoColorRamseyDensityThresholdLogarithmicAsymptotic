@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero density both colors must actually appear in each eligible set. Sets with zero pairs therefore cannot pass the two strict inequalities.",
+      "clause": "en-threshold",
+      "conclusion": "Natural-number infimum selects the smallest threshold admitting such a single coloring. Feasibility is preserved as the threshold increases.",
+      "definitions": "The simple graph gives red edges. Blue edges are the other unordered pairs, so subtracting the red count from the pair total gives the strict red upper bound.",
+      "dependencies": "Mathlib supplies Fin, simple induced graphs, natural binomial coefficients and infimum, with the counts cast to real numbers for comparison.",
+      "hypotheses": "Only vertex sets of size at least m are tested. Each color must strictly exceed α times the pair count.",
+      "nonvacuity": "The threshold n+1 works for any coloring because no vertex set has that size. The nonempty natural threshold set has an ordinary least element.",
+      "quantifiers": "For each size, density and candidate threshold, one coloring witnesses feasibility and must work for every eligible vertex set.",
+      "scope_and_credit": "Printed page 21 uses a minimum and a strict condition per color. The fixed Formal Conjectures statement supplies the corresponding two-color Lean definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero density reduces by inversion to diagonal Ramsey growth. Half density forces threshold n+1, and omitting the finite zero-denominator prefix leaves the same limit.",
+      "clause": "en-limit",
+      "conclusion": "The quotient tends to a positive constant. Multiplying by the logarithm on the tail gives the stated leading term with a remainder coefficient tending to zero.",
+      "definitions": "The numerator is the least threshold cast to real. Real.log is the natural logarithm and Tendsto uses natural atTop and real neighborhoods.",
+      "dependencies": "The frozen file uses Mathlib filter and logarithm definitions. Its quantified assertion agrees with the cited fixed Formal Conjectures declaration.",
+      "hypotheses": "Lean keeps both density restrictions, inclusive zero and strict one half, and places positivity of the coefficient inside its existential binder.",
+      "nonvacuity": "Zero is admissible. A positive logarithmic lower bound supports positivity of an existing limit, while convergence still needs to be decided.",
+      "quantifiers": "The universal real density comes first. The existential coefficient is then selected once and held fixed over the natural-number limit index.",
+      "scope_and_credit": "Equation (30) and the first part of UC San Diego problem 39 support the two-color existence assertion. The archive’s request to determine the coefficient is a further question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零密度时两种颜色都必须出现。候选顶点集没有边时，任何颜色都无法严格超过零。",
+      "clause": "zh-threshold",
+      "conclusion": "Lean 在所有可行自然数阈值上取下确界。该集合非空，所以所得正是题面要求的最小非负整数。",
+      "definitions": "简单图的邻接关系记录红色。蓝色是其余无序点对，蓝边严格下界等价于红边严格上界。",
+      "dependencies": "Mathlib 的有限诱导简单图给出红边计数。基数选二给出点对总数，两种计数通过实数比较表达密度。",
+      "hypotheses": "中文的「只要」对应顶点集基数的蕴含条件。「严格超过」对应逐色严格比较，等号不能通过。",
+      "nonvacuity": "候选阈值 n+1 可由任一染色见证，因为顶点集大小至多为 n。这给出可行阈值集合的一个元素。",
+      "quantifiers": "给定规模、密度与候选阈值，存在一种染色同时适用于所有大小达到阈值的顶点集。",
+      "scope_and_credit": "印刷第 21 页的定义采用最小阈值和严格逐色条件。图的两色专门化与档案及固定 Lean 陈述相符。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二分之一使两色的严格门槛互相矛盾，最小阈值为 n+1。自然指标零和一处的有限前缀不改变极限。",
+      "clause": "zh-limit",
+      "conclusion": "比值趋于正实数等价于式（30）所问的对数渐近式。证明或否证可以判定完整的双色存在性子问。",
+      "definitions": "分子是冻结的最小阈值，分母是自然对数。实常数的邻域滤子对应题面公式右边的普通极限值。",
+      "dependencies": "Mathlib 的 Real.log 取自然对数，atTop 取自然指标趋于无穷的滤子，nhds 取实常数的邻域滤子。",
+      "hypotheses": "题面与 Lean 都包含零密度、排除二分之一且要求系数严格为正。无须在所有密度间使用同一个系数。",
+      "nonvacuity": "允许域含有零密度。式（29）的正对数下界可保证收敛时的极限正性，上下界本身仍不足以保证收敛。",
+      "quantifiers": "先任取允许的实数密度，再选一个正实常数。自然数指标趋于无穷时一直使用这个常数。",
+      "scope_and_credit": "作者印刷式（30）支撑双色存在性。UCSD 原句中的常数求值另有验收目标，所列对角拉姆齐上界作为背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b4eebdb34a0cfb72d66151d2e257cbd7c19344b663cb4ad882a1b91d9dde840",
+  "repository": "lean4human/L4H-20261216-114932-A7AD-TwoColorRamseyDensityThresholdLogarithmicAsymptotic",
+  "reviewer_operation": "site-review-xvAJ-Mw24pefKsTv056_csl0vyLeUsr77Y9I--Tk1g0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 21 gives a minimum threshold with strict color counts and asks in equation (30) for an asymptotic with a leading coefficient. The fixed UC San Diego archive and community statement disambiguate the two-color setting. Feasible thresholds are upward closed and include n+1, which resolves the archive’s largest-integer wording in favor of the printed definition. Both strict color inequalities fail jointly at one half, so the frozen interval is the consistent logarithmic regime and agrees with the fixed Formal Conjectures statement. The positive logarithmic lower bound in equation (29) forces a positive limit when the ratio converges. The frozen proposition decides the full existence assertion for two colors, and the archive’s separate request to find the coefficient retains its own answer requirement.",
+  "source_digest": "8548d02c4389ec3cca4735941b70b3ffa137da14edaeca62ce8adcaac37becf6",
+  "target_id": "proposition"
+}
